@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Shri Channabasaveshwar Gurukul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Admin Dashboard Styles */
+        :root {
+            --primary: #8C1515;
+            --primary-dark: #6B0F0F;
+            --secondary: #1E3A5F;
+            --gold: #C9A227;
+            --white: #FFFFFF;
+            --off-white: #F8F6F3;
+            --cream: #F5F1EA;
+            --light-gray: #E8E4DE;
+            --gray: #9A9590;
+            --dark-gray: #4A4540;
+            --charcoal: #2C2825;
+            --black: #1A1817;
+            --success: #2E7D32;
+            --warning: #ED6C02;
+            --danger: #D32F2F;
+            --info: #0288D1;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--cream);
+            color: var(--charcoal);
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .sidebar-brand .brand-icon {
+            font-size: 2rem;
+        }
+
+        .sidebar-brand .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand .brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .sidebar-brand .brand-tagline {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+        }
+
+        .sidebar-menu {
+            padding: 16px 0;
+        }
+
+        .menu-section {
+            padding: 8px 24px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255,255,255,0.5);
+            margin-top: 16px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--white);
+        }
+
+        .menu-item.active {
+            background-color: rgba(255,255,255,0.15);
+            color: var(--white);
+            border-left-color: var(--gold);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu-badge {
+            margin-left: auto;
+            background-color: var(--danger);
+            color: var(--white);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            background-color: var(--cream);
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: var(--white);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .page-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background-color: var(--off-white);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .header-btn:hover {
+            background-color: var(--light-gray);
+        }
+
+        .header-btn .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: var(--danger);
+            color: var(--white);
+            font-size: 0.6rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background-color: var(--off-white);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--gold) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            padding: 32px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.primary {
+            background-color: rgba(140, 21, 21, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-icon.success {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--success);
+        }
+
+        .stat-icon.warning {
+            background-color: rgba(237, 108, 2, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-icon.info {
+            background-color: rgba(2, 136, 209, 0.1);
+            color: var(--info);
+        }
+
+        .stat-info h3 {
+            font-family: var(--font-sans);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1;
+        }
+
+        .stat-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .stat-trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .stat-trend.up {
+            color: var(--success);
+        }
+
+        .stat-trend.down {
+            color: var(--danger);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        /* Card */
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Recent Applications Table */
+        .applications-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .applications-table th,
+        .applications-table td {
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        .applications-table th {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray);
+            background-color: var(--off-white);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .applications-table td {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .applications-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .applications-table tr:hover {
+            background-color: var(--off-white);
+        }
+
+        .student-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-avatar {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .student-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .student-parent {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.new {
+            background-color: rgba(2, 136, 209, 0.1);
+            color: var(--info);
+        }
+
+        .status-badge.pending {
+            background-color: rgba(237, 108, 2, 0.1);
+            color: var(--warning);
+        }
+
+        .status-badge.approved {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--success);
+        }
+
+        .status-badge.rejected {
+            background-color: rgba(211, 47, 47, 0.1);
+            color: var(--danger);
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--light-gray);
+            background-color: var(--white);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--dark-gray);
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quick-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background-color: var(--off-white);
+            border: 1px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .quick-action-btn:hover {
+            background-color: var(--white);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .quick-action-btn .icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-action-btn .text h4 {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .quick-action-btn .text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Activity Log */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.info {
+            background-color: rgba(2, 136, 209, 0.1);
+            color: var(--info);
+        }
+
+        .activity-icon.success {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--success);
+        }
+
+        .activity-icon.warning {
+            background-color: rgba(237, 108, 2, 0.1);
+            color: var(--warning);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content p {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .activity-content p strong {
+            font-weight: 600;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .pagination-info {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--light-gray);
+            background-color: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: var(--dark-gray);
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+            }
+
+            .sidebar-header {
+                padding: 16px;
+            }
+
+            .sidebar-brand .brand-text,
+            .menu-section,
+            .menu-item span,
+            .menu-badge {
+                display: none;
+            }
+
+            .menu-item {
+                justify-content: center;
+                padding: 14px;
+            }
+
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-header {
+                padding: 12px 16px;
+            }
+
+            .dashboard-content {
+                padding: 16px;
+            }
+
+            .user-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-brand">
+                    <span class="brand-icon">🔱</span>
+                    <div class="brand-text">
+                        <span class="brand-name">Gurukul</span>
+                        <span class="brand-tagline">Admin</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="sidebar-menu">
+                <div class="menu-section">Main</div>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Admissions</span>
+                    <span class="menu-badge">12</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Students</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Staff</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Academics</span>
+                </a>
+                
+                <div class="menu-section">Management</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-images"></i>
+                    <span>Gallery</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                
+                <div class="menu-section">System</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-globe"></i>
+                    <span>View Website</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="page-title">Admission Dashboard</h1>
+                <div class="header-actions">
+                    <button class="header-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    <button class="header-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Total Applications</p>
+                            <span class="stat-trend up">↑ 12% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>23</h3>
+                            <p>Pending Review</p>
+                            <span class="stat-trend down">↓ 5% from last week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>89</h3>
+                            <p>Approved</p>
+                            <span class="stat-trend up">↑ 18% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>44</h3>
+                            <p>Seats Available</p>
+                            <span class="stat-trend">Across all classes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="main-grid">
+                    <!-- Recent Applications -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Applications</h2>
+                            <button class="action-btn">View All</button>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <table class="applications-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Class</th>
+                                        <th>Parent</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="student-cell">
+                                                <div class="student-avatar">RK</div>
+                                                <div class="student-details">
+                                                    <span class="student-name">Rahul Kumar</span>
+                                                    <span class="student-parent">Class 8</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Class 9</td>
+                                        <td>Rajesh Kumar</td>
+                                        <td><span class="status-badge new"><i class="fas fa-circle" style="font-size: 6px;"></i> New</span></td>
+                                        <td>Feb 20, 2026</td>
+                                        <td><button class="action-btn">Review</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="student-cell">
+                                                <div class="student-avatar">SP</div>
+                                                <div class="student-details">
+                                                    <span class="student-name">Sofia Patel</span>
+                                                    <span class="student-parent">Class 5</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Class 6</td>
+                                        <td>Suresh Patel</td>
+                                        <td><span class="status-badge pending"><i class="fas fa-circle" style="font-size: 6px;"></i> Pending</span></td>
+                                        <td>Feb 19, 2026</td>
+                                        <td><button class="action-btn">Review</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="student-cell">
+                                                <div class="student-avatar">AM</div>
+                                                <div class="student-details">
+                                                    <span class="student-name">Aditya Mishra</span>
+                                                    <span class="student-parent">PU 1</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>PU 2nd Year</td>
+                                        <td>Anil Mishra</td>
+                                        <td><span class="status-badge approved"><i class="fas fa-circle" style="font-size: 6px;"></i> Approved</span></td>
+                                        <td>Feb 18, 2026</td>
+                                        <td><button class="action-btn">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="student-cell">
+                                                <div class="student-avatar">PS</div>
+                                                <div class="student-details">
+                                                    <span class="student-name">Priya Sharma</span>
+                                                    <span class="student-parent">Class 3</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Class 4</td>
+                                        <td>Prakash Sharma</td>
+                                        <td><span class="status-badge new"><i class="fas fa-circle" style="font-size: 6px;"></i> New</span></td>
+                                        <td>Feb 18, 2026</td>
+                                        <td><button class="action-btn">Review</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="student-cell">
+                                                <div class="student-avatar">VR</div>
+                                                <div class="student-details">
+                                                    <span class="student-name">Vikram Reddy</span>
+                                                    <span class="student-parent">Class 10</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>PU 1st Year</td>
+                                        <td>Venkat Reddy</td>
+                                        <td><span class="status-badge rejected"><i class="fas fa-circle" style="font-size: 6px;"></i> Rejected</span></td>
+                                        <td>Feb 17, 2026</td>
+                                        <td><button class="action-btn">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="pagination">
+                                <span class="pagination-info">Showing 1-5 of 156 entries</span>
+                                <div class="pagination-buttons">
+                                    <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                                    <button class="page-btn active">1</button>
+                                    <button class="page-btn">2</button>
+                                    <button class="page-btn">3</button>
+                                    <button class="page-btn">...</button>
+                                    <button class="page-btn">32</button>
+                                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="right-column" style="display: flex; flex-direction: column; gap: 24px;">
+                        <!-- Quick Actions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Quick Actions</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn">
+                                        <div class="icon"><i class="fas fa-plus"></i></div>
+                                        <div class="text">
+                                            <h4>New Application</h4>
+                                            <p>Add manually</p>
+                                        </div>
+                                    </button>
+                                    <button class="quick-action-btn">
+                                        <div class="icon"><i class="fas fa-user-plus"></i></div>
+                                        <div class="text">
+                                            <h4>Bulk Import</h4>
+                                            <p>Upload CSV</p>
+                                        </div>
+                                    </button>
+                                    <button class="quick-action-btn">
+                                        <div class="icon"><i class="fas fa-file-export"></i></div>
+                                        <div class="text">
+                                            <h4>Export Data</h4>
+                                            <p>Download reports</p>
+                                        </div>
+                                    </button>
+                                    <button class="quick-action-btn">
+                                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                                        <div class="text">
+                                            <h4>Send Email</h4>
+                                            <p>Parent communication</p>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Recent Activity</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon info">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p><strong>Rahul Kumar</strong> submitted new application for Class 9</p>
+                                            <span class="activity-time">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon success">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Application of <strong>Aditya Mishra</strong> approved</p>
+                                            <span class="activity-time">5 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon warning">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p><strong>Sofia Patel</strong> document verification pending</p>
+                                            <span class="activity-time">Yesterday</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon success">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Fee receipt generated for <strong>Priya Sharma</strong></p>
+                                            <span class="activity-time">Yesterday</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
